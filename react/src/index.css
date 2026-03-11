@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Design System Variables
+========================= */
+:root {
+  --color-obsidian-950: #0b0b0f;
+  --color-obsidian-900: #121217;
+  --color-obsidian-800: #1a1a21;
+  --color-obsidian-700: #25252e;
+  --color-obsidian-600: #303039;
+
+  --color-white: #ffffff;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+
+  --color-blue: #3b82f6;
+  --color-red: #dc2626;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+  --radius: 12px;
+  --font-main: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 20px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 600;
+}
+
+/* =========================
+   Base Reset
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-obsidian-950);
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+  color: #e5e7eb;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.01em;
+  color: #fff;
+  margin-bottom: var(--spacing-1);
+  line-height: 1.2;
+}
+
+p, span, label, input, textarea, th, td {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: #e5e7eb;
+  margin-bottom: var(--spacing-1);
+}
+
+.space-y-6 > * + * {
+  margin-top: var(--spacing-2);
+}
+.space-y-8 > * + * {
+  margin-top: var(--spacing-3);
+}
+.space-y-4 > * + * {
+  margin-top: var(--spacing-1);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* =========================
+   Global Elements
+========================= */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* =========================
+   Scrollbar Styling
+========================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-obsidian-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-obsidian-600);
+}
+
+/* =========================
+   Accessibility Focus
+========================= */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Utility Helpers
+========================= */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+/* =========================
+   Loading State
+========================= */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
